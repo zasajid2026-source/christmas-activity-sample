@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Activity Book for Kids — Free Sample</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #7a1f1f; color: #fff8ec; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 18px 12px 28px; }
+  h1 { font-size: clamp(20px, 4.5vw, 32px); text-align: center; color: #ffd968; margin-bottom: 4px; }
+  .sub { text-align: center; font-size: clamp(13px, 3vw, 16px); opacity: .92; margin-bottom: 10px; }
+  .badge { background: #1d5c38; color: #fff; font-family: Arial, sans-serif; font-weight: bold; font-size: 13px; letter-spacing: 1px; padding: 6px 14px; border-radius: 20px; border: 2px solid #ffd968; margin-bottom: 14px; }
+  .book { width: min(92vw, 560px); background: #fff; border-radius: 6px; box-shadow: 0 14px 44px rgba(0,0,0,.5); overflow: hidden; }
+  .book img { width: 100%; display: block; }
+  .nav { display: flex; align-items: center; gap: 14px; margin-top: 16px; font-family: Arial, sans-serif; }
+  .nav button { background: #ffd968; color: #5c1414; border: none; font-weight: bold; font-size: 15px; padding: 10px 20px; border-radius: 24px; cursor: pointer; }
+  .nav button:disabled { opacity: .35; cursor: default; }
+  .counter { font-size: 15px; min-width: 110px; text-align: center; }
+  .bar { width: min(92vw, 560px); height: 6px; background: rgba(255,255,255,.25); border-radius: 3px; margin-top: 12px; overflow: hidden; }
+  .bar div { height: 100%; background: #ffd968; transition: width .25s; }
+  footer { margin-top: 20px; text-align: center; font-size: 13px; opacity: .85; font-family: Arial, sans-serif; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <h1>Christmas Activity Book for Kids</h1>
+  <div class="sub">60 fun pages of coloring, mazes, puzzles &amp; games — Ages 4–10</div>
+  <div class="badge">SAMPLE — 6 of 60 pages</div>
+  <div class="book"><img id="page" src="page-01.jpg" alt="Sample page"></div>
+  <div class="nav">
+    <button id="prev">← Previous</button>
+    <div class="counter" id="counter">Page 1 of 6</div>
+    <button id="next">Next →</button>
+  </div>
+  <div class="bar"><div id="fill" style="width:16.6%"></div></div>
+  <footer>
+    The full book (60 pages, US Letter + A4) is available on Gumroad.<br>
+    Prepared by: Zulfiqar Ali Sajid
+  </footer>
+<script>
+  var total = 6, cur = 1;
+  var img = document.getElementById('page'), counter = document.getElementById('counter'),
+      prev = document.getElementById('prev'), next = document.getElementById('next'),
+      fill = document.getElementById('fill');
+  function show(n) {
+    cur = Math.max(1, Math.min(total, n));
+    img.src = 'page-' + String(cur).padStart(2, '0') + '.jpg';
+    counter.textContent = 'Page ' + cur + ' of ' + total;
+    prev.disabled = cur === 1; next.disabled = cur === total;
+    fill.style.width = (cur / total * 100) + '%';
+  }
+  prev.onclick = function() { show(cur - 1); };
+  next.onclick = function() { show(cur + 1); };
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  var sx = null;
+  img.addEventListener('touchstart', function(e) { sx = e.touches[0].clientX; });
+  img.addEventListener('touchend', function(e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (dx < -40) show(cur + 1); else if (dx > 40) show(cur - 1);
+    sx = null;
+  });
+  show(1);
+</script>
+</body>
+</html>
